@@ -2428,7 +2428,7 @@ index b32943b..64e87db 100644
          FCurFrameSet := OldFrameSet;
          raise;
 diff --git a/src/framview.pas b/src/framview.pas
-index d593de6..af898c6 100644
+index d593de6..8a67a61 100644
 --- a/src/framview.pas
 +++ b/src/framview.pas
 @@ -31,15 +31,7 @@ unit FramView;
@@ -3001,7 +3001,16 @@ index d593de6..af898c6 100644
      end;
      FImageCache.Clear;
      FURL := '';
-@@ -2821,7 +2695,6 @@ var
+@@ -2808,6 +2682,8 @@ begin
+   if not htFileExists(Name) then
+     raise(EhtLoadError.Create('Can''t locate file: ' + htStringToString(Name) ));
+ 
++  { The names of the frames are compared with it, and they are complete. }
++  Name := ExpandFileName(Name);
+   LoadFromFileInternal(Name, Dest);
+ end;
+ 
+@@ -2821,7 +2697,6 @@ var
  begin
    BeginProcessing;
    IOResult; {remove any pending file errors}
@@ -3009,7 +3018,7 @@ index d593de6..af898c6 100644
    try
      ProcessList.Clear;
      if Assigned(OnSoundRequest) then
-@@ -2863,7 +2736,6 @@ begin
+@@ -2863,7 +2738,6 @@ begin
      AddVisitedLink(FileName + Dest);
      CheckVisitedLinks;
    finally
@@ -3017,7 +3026,7 @@ index d593de6..af898c6 100644
      EndProcessing;
      Invalidate;
    end;
-@@ -3442,22 +3314,20 @@ begin
+@@ -3442,22 +3316,20 @@ begin
      FrameSet := FHistory.Objects[Value] as TFrameSetBase;
      if FrameSet <> CurFrameSet then
      begin
@@ -3042,7 +3051,7 @@ index d593de6..af898c6 100644
          Invalidate;
        end;
      end
-@@ -3521,27 +3391,24 @@ begin
+@@ -3521,27 +3393,24 @@ begin
      OnHistoryChange(Self);
  end;
  
@@ -3077,7 +3086,7 @@ index d593de6..af898c6 100644
  end;
  
  procedure TFVBase.SetOnProgress(const Handler: ThtProgressEvent);
-@@ -3555,40 +3422,6 @@ begin
+@@ -3555,40 +3424,6 @@ begin
          OnProgress := Handler;
  end;
  
@@ -3118,7 +3127,7 @@ index d593de6..af898c6 100644
  procedure TFVBase.SetOnBitmapRequested(const Handler: TGottenBitmapEvent);
  var
    I: Integer;
-@@ -3699,17 +3532,13 @@ begin
+@@ -3699,17 +3534,13 @@ begin
      if fvNoBorder in Value then
      begin
        CurFrameSet.OuterBorder := 0;
@@ -3136,7 +3145,7 @@ index d593de6..af898c6 100644
        CurFrameSet.BorderSize := 2;
      end;
  
-@@ -3739,7 +3568,7 @@ begin
+@@ -3739,7 +3570,7 @@ begin
    FS := (FrameSet as TSubFrameSetBase);
    NewFrameSet := GetSubFrameSetClass.CreateIt(FS, CurFrameSet);
    FS.List.Add(NewFrameSet);
@@ -3145,7 +3154,7 @@ index d593de6..af898c6 100644
    Result := NewFrameSet;
  end;
  
-@@ -3763,13 +3592,6 @@ end;
+@@ -3763,13 +3594,6 @@ end;
  function TFVBase.CreateViewer(Owner: THtmlFrameBase): THtmlViewer;
  begin
    Result := GetViewerClass.CreateCopy(Owner, Self); {the Viewer for the frame}
@@ -3159,7 +3168,7 @@ index d593de6..af898c6 100644
    Result.ViewImages := ViewImages;
    Result.SetImageCache(FImageCache);
    Result.HtOptions := FvOptionsToHtOptions(FOptions, Result.HtOptions);
-@@ -3781,9 +3603,6 @@ begin
+@@ -3781,9 +3605,6 @@ begin
    Result.OnRightClick := OnRightClick;
    Result.OnCreateIFrameControl := CreateIFrameControl;
    Result.QuirksMode := QuirksMode;
@@ -3169,7 +3178,7 @@ index d593de6..af898c6 100644
  end;
  
  //-- BG ---------------------------------------------------------- 03.01.2010 --
-@@ -3960,30 +3779,6 @@ begin
+@@ -3960,30 +3781,6 @@ begin
    end;
  end;
  
@@ -3200,7 +3209,7 @@ index d593de6..af898c6 100644
  {----------------TFVBase.SetNoSelect}
  
  procedure TFVBase.SetNoSelect(const Value: Boolean);
-@@ -4299,17 +4094,6 @@ begin
+@@ -4299,17 +4096,6 @@ begin
    end;
  end;
  
@@ -3218,7 +3227,7 @@ index d593de6..af898c6 100644
  
  procedure TFVBase.SetFontName(const Value: TFontName);
  var
-@@ -4543,44 +4327,6 @@ begin
+@@ -4543,44 +4329,6 @@ begin
      CurViewer[I].OnObjectTag := Handler;
  end;
  
@@ -3263,7 +3272,7 @@ index d593de6..af898c6 100644
  function TFVBase.GetCaretPos: Integer;
  var
    Vw: THtmlViewer;
-@@ -4649,8 +4395,8 @@ var
+@@ -4649,8 +4397,8 @@ var
    AViewer: THtmlViewer;
  begin
    AViewer := GetActiveViewer;
@@ -3274,7 +3283,7 @@ index d593de6..af898c6 100644
        try
          AViewer.SetFocus;
        except {just in case}
-@@ -4722,7 +4468,6 @@ begin
+@@ -4722,7 +4470,6 @@ begin
    end;
  end;
  
@@ -3282,7 +3291,7 @@ index d593de6..af898c6 100644
  
  {----------------TFVBase.Print}
  
-@@ -4755,7 +4500,6 @@ begin
+@@ -4755,7 +4502,6 @@ begin
    Result := NumPrinterPages(Dummy);
  end;
  
@@ -3290,7 +3299,7 @@ index d593de6..af898c6 100644
  
  {----------------TFVBase.CopyToClipboard}
  
-@@ -4920,8 +4664,6 @@ begin
+@@ -4920,8 +4666,6 @@ begin
    FQuirksMode := AValue;
  end;
  
@@ -3299,7 +3308,7 @@ index d593de6..af898c6 100644
  
  { TFrameBaseList }
  
-@@ -4939,6 +4681,5 @@ begin
+@@ -4939,6 +4683,5 @@ begin
    Result := inherited Get(Index);
  end;
  
@@ -4413,7 +4422,7 @@ index 49967e0..7ced97c 100644
  
  function TgfFrameList.GetFrame(I: integer): TgfFrame;
 diff --git a/src/htmlglobals.pas b/src/htmlglobals.pas
-index 372cd5e..9046a08 100644
+index 372cd5e..1927bed 100644
 --- a/src/htmlglobals.pas
 +++ b/src/htmlglobals.pas
 @@ -30,61 +30,14 @@ unit HtmlGlobals;
@@ -4628,6 +4637,15 @@ index 372cd5e..9046a08 100644
    end;
  
  const
+@@ -332,7 +224,7 @@ const
+ {$endif Linux}
+ {$ifdef Darwin}
+   FontSerif   = ThtString('Times');
+-  FontMono    = ThtString('Courier');
++  FontMono    = ThtString('Menlo');
+   FontSans    = ThtString('Helvetica');
+   FontHelvet  = ThtString('Helvetica');
+   FontCursive = ThtString('Apple Chancery');
 @@ -340,8 +232,6 @@ const
  
  {$ifdef LCL}
@@ -5121,7 +5139,17 @@ index 372cd5e..9046a08 100644
  //-- BG ---------------------------------------------------------- 19.09.2018 --
  function htString(const Str: String): ThtString;
  begin
-@@ -1352,17 +851,9 @@ begin
+@@ -1276,7 +775,8 @@ var
+ {$endif LCL}
+ begin
+ {$ifdef LCL}
+-  inherited TextRect(Rect, X, Y, Utf8Encode(Text));
++  { TextRect of the VCL does not know SetTextAlign. }
++  LCLIntf.ExtTextOutW(Handle, X, Y, ETO_CLIPPED, @Rect, PWideChar(Text), Length(Text), nil);
+ {$else}
+   Changing;
+   RequiredState([csHandleValid, csFontValid, csBrushValid]);
+@@ -1352,17 +852,9 @@ begin
    end;
  end;
  
@@ -5140,7 +5168,7 @@ index 372cd5e..9046a08 100644
  {$ifdef LCL}
  var
    Process: TProcess;
-@@ -1375,7 +866,6 @@ begin
+@@ -1375,7 +867,6 @@ begin
      Process.Executable := ApplicationName;
      Process.Parameters.Add(Params);
      Process.InheritHandles := False;
@@ -5148,7 +5176,7 @@ index 372cd5e..9046a08 100644
  
      // Copy default environment variables
      // including DISPLAY variable for GUI application to work
-@@ -1411,43 +901,6 @@ begin
+@@ -1411,43 +902,6 @@ begin
  end;
  {$endif}
  
@@ -5192,7 +5220,7 @@ index 372cd5e..9046a08 100644
  //-- BG ---------------------------------------------------------- 26.09.2016 --
  procedure CopyToClipboardAsText(const Str: ThtString);
  {$ifdef LCL}
-@@ -1481,315 +934,13 @@ begin
+@@ -1481,315 +935,13 @@ begin
  end;
  {$endif}
  
@@ -8607,7 +8635,7 @@ index 13dae2a..f605c56 100644
  
  end.
 diff --git a/src/htmlsbs1.pas b/src/htmlsbs1.pas
-index 8b54ef6..edb7b57 100644
+index 8b54ef6..808572a 100644
 --- a/src/htmlsbs1.pas
 +++ b/src/htmlsbs1.pas
 @@ -31,19 +31,8 @@ unit Htmlsbs1;
@@ -8652,7 +8680,16 @@ index 8b54ef6..edb7b57 100644
  
  destructor TOptionObj.Destroy;
  begin
-@@ -494,13 +483,13 @@ begin
+@@ -474,7 +463,7 @@ end;
+ procedure TListBoxFormControlObj.DrawInline1(Canvas: TCanvas; X1, Y1: integer);
+ var
+   H2, I, Addon: integer;
+-  ARect: TRect;
++  ARect, Line: TRect;
+ begin
+   inherited DrawInline1(Canvas,X1,Y1);
+   if IsCopy then
+@@ -494,13 +483,25 @@ begin
      Canvas.Brush.Style := bsClear;
      Canvas.Font := FControl.Font;
      Canvas.Font.Color := Document.ThemedColorToRGB( FControl.Font.Color, htseFont);
@@ -8661,14 +8698,28 @@ index 8b54ef6..edb7b57 100644
      SetTextAlign(Canvas.Handle, TA_Left + TA_Top);
      InflateRect(ARect, -Addon, -Addon);
      for I := FControl.TopIndex to Min(FControl.Items.Count - 1, FControl.TopIndex + LBSize - 1) do
-       ThtCanvas(Canvas).htTextRect(
-         ARect, ARect.Left, ARect.Top + (I - FControl.TopIndex) * H2,
+-      ThtCanvas(Canvas).htTextRect(
+-        ARect, ARect.Left, ARect.Top + (I - FControl.TopIndex) * H2,
 -        {$ifdef LCL}Utf8Decode{$endif}(FControl.Items[I]));
-+        Utf8Decode(FControl.Items[I]));
++    begin
++      Line := Rect(ARect.Left, ARect.Top + (I - FControl.TopIndex) * H2, ARect.Right, 0);
++      Line.Bottom := Min(ARect.Bottom, Line.Top + H2);
++      Canvas.Font.Color := Document.ThemedColorToRGB(FControl.Font.Color, htseFont);
++      if FControl.MultiSelect and FControl.Selected[I] or
++        not FControl.MultiSelect and (FControl.ItemIndex = I) then
++      begin
++        Canvas.Brush.Color := Document.ThemedColorToRGB(clHighlight, htseClient);
++        Canvas.Brush.Style := bsSolid;
++        Canvas.FillRect(Line);
++        Canvas.Brush.Style := bsClear;
++        Canvas.Font.Color := Document.ThemedColorToRGB(clHighlightText, htseFont);
++      end;
++      ThtCanvas(Canvas).htTextRect(ARect, Line.Left, Line.Top, Utf8Decode(FControl.Items[I]));
++    end;
    end;
  end;
  
-@@ -514,7 +503,7 @@ begin
+@@ -514,7 +515,7 @@ begin
      Items.Clear;
      for I := 0 to TheOptions.Count - 1 do
      begin
@@ -8677,7 +8728,7 @@ index 8b54ef6..edb7b57 100644
        Tmp := TheOptions.Selected[I];
        if MultiSelect then
          Selected[I] := Tmp
-@@ -539,7 +528,7 @@ begin
+@@ -539,7 +540,7 @@ begin
      if FHeight >= 10 then
        ClientHeight := FHeight
      else
@@ -8686,7 +8737,7 @@ index 8b54ef6..edb7b57 100644
      if not PercentWidth then
        if (FWidth >= 10) then
          Width := FWidth
-@@ -684,7 +673,6 @@ begin
+@@ -684,7 +685,6 @@ begin
    if L.Find(PlaceholderSy, T) then
    begin
      FPlaceholder := T.Name;
@@ -8694,7 +8745,7 @@ index 8b54ef6..edb7b57 100644
    end;
  end;
  
-@@ -697,7 +685,7 @@ begin
+@@ -697,7 +697,7 @@ begin
      Items.Clear;
      for I := 0 to TheOptions.Count - 1 do
      begin
@@ -8703,7 +8754,7 @@ index 8b54ef6..edb7b57 100644
        if TheOptions.Selected[I] then
          ItemIndex := I;
      end;
-@@ -728,7 +716,7 @@ begin
+@@ -728,7 +728,7 @@ begin
      SetTextAlign(Canvas.Handle, TA_Left + TA_Top);
      InflateRect(ARect, -4, -4);
      Inc(ARect.Bottom, 5);
@@ -8712,7 +8763,7 @@ index 8b54ef6..edb7b57 100644
    end;
  end;
  
-@@ -840,7 +828,7 @@ begin
+@@ -840,7 +840,7 @@ begin
    Rows := 5;
    Cols := 30;
    Wrap := wrSoft;
@@ -8721,7 +8772,7 @@ index 8b54ef6..edb7b57 100644
  
    for I := 0 to L.Count - 1 do
      with L[I] do
-@@ -850,7 +838,7 @@ begin
+@@ -850,7 +850,7 @@ begin
          WrapSy:
            if (Lowercase(Name) = 'off') then
            begin
@@ -8730,7 +8781,7 @@ index 8b54ef6..edb7b57 100644
              Wrap := wrOff;
            end
            else if (Lowercase(Name) = 'hard') then
-@@ -881,10 +869,6 @@ begin
+@@ -881,10 +881,6 @@ begin
       {$endif}
    end;
    FControl.Parent := PntPanel;
@@ -8741,7 +8792,7 @@ index 8b54ef6..edb7b57 100644
    if FMaxLength <> 0 then begin
      FControl.MaxLength := FMaxLength;
    end;
-@@ -990,17 +974,17 @@ end;
+@@ -990,17 +986,17 @@ end;
  
  function TTextAreaFormControlObj.GetLine(Index: Integer): ThtString;
  begin
@@ -8762,7 +8813,7 @@ index 8b54ef6..edb7b57 100644
  end;
  
  //-- BG ---------------------------------------------------------- 16.01.2011 --
-@@ -1054,7 +1038,6 @@ procedure TOptionsFormControlObj.AddStr(const S: ThtString; Selected: Boolean;
+@@ -1054,7 +1050,6 @@ procedure TOptionsFormControlObj.AddStr(const S: ThtString; Selected: Boolean;
  var
    Opt: TOptionObj;
    DC: HDC;
@@ -8770,7 +8821,7 @@ index 8b54ef6..edb7b57 100644
    ExtS: TSize;
    S1, S2: ThtString;
  begin
-@@ -1077,9 +1060,8 @@ begin
+@@ -1077,9 +1072,8 @@ begin
  
    DC := GetDC(0);
    try
@@ -8781,7 +8832,26 @@ index 8b54ef6..edb7b57 100644
    finally
      ReleaseDC(0, DC);
    end;
-@@ -1323,7 +1305,7 @@ begin
+@@ -1306,6 +1300,7 @@ procedure TEditFormControlObj.DrawInline1(Canvas: TCanvas; X1, Y1: Integer);
+ var
+   H2, Addon: Integer;
+   ARect: TRect;
++  Shown: string;
+ begin
+   inherited DrawInline1(Canvas,X1,Y1);
+   if IsCopy then
+@@ -1316,17 +1311,20 @@ begin
+       Addon := 2; {inline border, 3D Border removed}
+     with FControl do
+     begin
++      Shown := Text;
++      if PasswordChar <> #0 then
++        Shown := StringOfChar(PasswordChar, Length(htString(Text)));
+       Canvas.Font := Font;
+-      H2 := Abs(Font.Height);
++      H2 := Canvas.TextHeight('A');
+       if BorderStyle <> bsNone then
+         DrawFormControlRect(Canvas, X1, Y1, X1 + Width, Y1 + Height, False, Document.PrintMonoBlack, False, Color, Document.ThemedColorToRGB)
        else
          FillRectWhite(Canvas, X1, Y1, X1 + Width, Y1 + Height, Document.ThemedColorToRGB( Color, htseClient ));
        SetTextAlign(Canvas.handle, TA_Left);
@@ -8789,8 +8859,12 @@ index 8b54ef6..edb7b57 100644
 +      SetBkMode(Canvas.Handle, Transparent);
        Canvas.Brush.Style := bsClear;
        ARect := Rect(X1 + Addon, Y1, X1 + Width - (Addon div 2), Y1 + Height);
-       ThtCanvas(Canvas).htTextRect(ARect, ARect.Left, Y1 + (Height - H2) div 2 - 1, htString(Text));
-@@ -1347,7 +1329,7 @@ end;
+-      ThtCanvas(Canvas).htTextRect(ARect, ARect.Left, Y1 + (Height - H2) div 2 - 1, htString(Text));
++      ThtCanvas(Canvas).htTextRect(ARect, ARect.Left, Y1 + (Height - H2) div 2 - 1, htString(Shown));
+     end;
+   end;
+ end;
+@@ -1347,7 +1345,7 @@ end;
  //-- BG ---------------------------------------------------------- 15.01.2011 --
  function TEditFormControlObj.getText: ThtString;
  begin
@@ -8799,7 +8873,7 @@ index 8b54ef6..edb7b57 100644
  end;
  
  procedure TEditFormControlObj.SetData(Index: Integer; const V: ThtString);
-@@ -1377,7 +1359,7 @@ end;
+@@ -1377,7 +1375,7 @@ end;
  //-- BG ---------------------------------------------------------- 15.01.2011 --
  procedure TEditFormControlObj.setText(const Value: ThtString);
  begin
@@ -8808,7 +8882,7 @@ index 8b54ef6..edb7b57 100644
  end;
  
  procedure TEditFormControlObj.SaveContents;
-@@ -1457,7 +1439,7 @@ begin
+@@ -1457,7 +1455,7 @@ begin
      if Which = Browse then
        Caption := 'Browse...'
      else
@@ -8817,7 +8891,7 @@ index 8b54ef6..edb7b57 100644
      OnEnter := EnterEvent;
      OnExit := ExitEvent;
      OnMouseMove := HandleMouseMove;
-@@ -1496,39 +1478,18 @@ end;
+@@ -1496,39 +1494,18 @@ end;
  procedure TButtonFormControlObj.DrawInline1(Canvas: TCanvas; X1, Y1: Integer);
  var
    H2: Integer;
@@ -8864,7 +8938,7 @@ index 8b54ef6..edb7b57 100644
      end;
  end;
  
-@@ -1578,11 +1539,11 @@ begin
+@@ -1578,11 +1555,11 @@ begin
    end;
  end;
  
@@ -9567,7 +9641,7 @@ index 0000000..8c49086
 +
 +end.
 diff --git a/src/htmlsubs.pas b/src/htmlsubs.pas
-index 8f3c491..f8bf5b6 100644
+index 8f3c491..95b0c87 100644
 --- a/src/htmlsubs.pas
 +++ b/src/htmlsubs.pas
 @@ -69,21 +69,10 @@ uses
@@ -9799,7 +9873,16 @@ index 8f3c491..f8bf5b6 100644
    {$IFDEF JPM_DEBUGGING}
    CodeSite.ExitMethod(Self,'TBodyBlock.Create');
    {$ENDIF}
-@@ -7493,7 +7453,7 @@ begin
+@@ -7416,6 +7376,8 @@ begin
+   PanelList := TPanelObjList.Create(False);
+   DrawList := TDrawList.Create;
+   FDocument := Self;
++  { The copies of the fonts below read it. }
++  FPixelsPerInch := T.PixelsPerInch;
+   inherited CreateCopy(nil, T);
+   ScaleX := 1.0;
+   ScaleY := 1.0;
+@@ -7493,7 +7455,7 @@ begin
        OldImage.Hover := hvOff;
    end;
    if ActiveImage <> nil then
@@ -9808,7 +9891,7 @@ index 8f3c491..f8bf5b6 100644
        ActiveImage.Hover := hvOverDown
      else
        ActiveImage.Hover := hvOverUp;
-@@ -7511,6 +7471,7 @@ end;
+@@ -7511,6 +7473,7 @@ end;
  procedure ThtDocument.LButtonDown(Down: Boolean);
  {called from htmlview.pas when left mouse button depressed}
  begin
@@ -9816,7 +9899,7 @@ index 8f3c491..f8bf5b6 100644
    if ActiveImage <> nil then
    begin
      if Down then
-@@ -7846,7 +7807,6 @@ end;
+@@ -7846,7 +7809,6 @@ end;
  function ThtDocument.Draw(Canvas: TCanvas; ARect: TRect; ClipWidth, X: Integer;
    Y, XRef, YRef: Integer): Integer;
  var
@@ -9824,7 +9907,7 @@ index 8f3c491..f8bf5b6 100644
    I: Integer;
  begin
    PageBottom := ARect.Bottom + YOff;
-@@ -7859,25 +7819,13 @@ begin
+@@ -7859,25 +7821,13 @@ begin
      Timer.Enabled := False;
    if (BackgroundImage is ThtGifImage) and not IsCopy then
      ThtGifImage(BackgroundImage).Gif.ShowIt := True;
@@ -9856,7 +9939,7 @@ index 8f3c491..f8bf5b6 100644
    end;
    if YOffChange then
    begin
-@@ -7890,9 +7838,6 @@ begin
+@@ -7890,9 +7840,6 @@ begin
    end;
    if YOffChange or XOffChange then
    begin
@@ -9866,7 +9949,7 @@ index 8f3c491..f8bf5b6 100644
      XOffChange := False;
      YOffChange := False;
    end;
-@@ -8109,11 +8054,7 @@ function ThtDocument.GetTheImage(const BMName: ThtString; var Transparent: ThtIm
+@@ -8109,11 +8056,7 @@ function ThtDocument.GetTheImage(const BMName: ThtString; var Transparent: ThtIm
        try
          Stream := TMemoryStream.Create;
          try
@@ -9878,7 +9961,7 @@ index 8f3c491..f8bf5b6 100644
            Result := LoadImageFromStream(Stream, Transparent);
          finally
            Stream.Free;
-@@ -8134,7 +8075,7 @@ function ThtDocument.GetTheImage(const BMName: ThtString; var Transparent: ThtIm
+@@ -8134,7 +8077,7 @@ function ThtDocument.GetTheImage(const BMName: ThtString; var Transparent: ThtIm
      if Scheme = 'res' then
      begin
        Specific := HTMLToRes(Name, ResType);
@@ -9887,7 +9970,7 @@ index 8f3c491..f8bf5b6 100644
      end
      else if htFileExists(Name) then
        Stream := TFileStream.Create( htStringToString(Name), fmOpenRead or fmShareDenyWrite)
-@@ -8756,8 +8697,6 @@ var
+@@ -8756,8 +8699,6 @@ var
    IT, IH, FT, Rslt: Integer;
    Rgn, SaveRgn: HRgn;
    Point: TPoint;
@@ -9896,7 +9979,7 @@ index 8f3c491..f8bf5b6 100644
    BRect: TRect;
    IsVisible: Boolean;
  begin
-@@ -8792,9 +8731,7 @@ begin
+@@ -8792,9 +8733,7 @@ begin
            FreeAndNil(BGImage)
          else
          try
@@ -9907,7 +9990,7 @@ index 8f3c491..f8bf5b6 100644
          except {bad image, get rid of it}
            FreeAndNil(BGImage);
            FreeAndNil(TiledImage);
-@@ -8807,7 +8744,7 @@ begin
+@@ -8807,7 +8746,7 @@ begin
  
      if Cell.BkGnd then
      begin
@@ -9916,7 +9999,7 @@ index 8f3c491..f8bf5b6 100644
        Canvas.Brush.Style := bsSolid;
        if not Cell.IsCopy or not ImgOK then
        begin
-@@ -8857,22 +8794,7 @@ begin
+@@ -8857,22 +8796,7 @@ begin
          Rslt := GetClipRgn(Canvas.Handle, SaveRgn); {Rslt = 1 for existing region, 0 for none}
        {Form the region for this cell}
          GetWindowOrgEx(Canvas.Handle, Point); {when scrolling or animated Gifs, canvas may not start at X=0, Y=0}
@@ -9940,7 +10023,7 @@ index 8f3c491..f8bf5b6 100644
          if Rslt = 1 then {if there was a region, use the intersection with this region}
            CombineRgn(Rgn, Rgn, SaveRgn, Rgn_And);
          SelectClipRgn(Canvas.Handle, Rgn);
-@@ -13692,11 +13614,6 @@ var
+@@ -13692,11 +13616,6 @@ var
          begin
            Canvas.Brush.Color := BackColor;
            Canvas.Brush.Style := bsSolid;
@@ -9952,7 +10035,7 @@ index 8f3c491..f8bf5b6 100644
          end
          else
            Canvas.Brush.Style := bsClear;
-@@ -13704,12 +13621,6 @@ var
+@@ -13704,12 +13623,6 @@ var
  
          if Document.Printing then
          begin
@@ -9965,7 +10048,7 @@ index 8f3c491..f8bf5b6 100644
            if not Document.PrintTableBackground then
            begin
              if (Canvas.Font.Color and $E0E0) = $E0E0 then
-@@ -13752,27 +13663,16 @@ var
+@@ -13752,27 +13665,16 @@ var
            else
            begin
              SetTextJustification(Canvas.Handle, 0, 0);
@@ -9999,7 +10082,7 @@ index 8f3c491..f8bf5b6 100644
              end;
            end;
            Document.Printed := True;
-@@ -13795,7 +13695,6 @@ var
+@@ -13795,7 +13697,6 @@ var
              begin
                Canvas.Brush.Color := clWhite;
                Canvas.Font.Color := clBlack; {black font needed for DrawFocusRect}
@@ -10007,7 +10090,7 @@ index 8f3c491..f8bf5b6 100644
                if Document.TheOwner.ShowFocusRect then //MK20091107
                  Canvas.DrawFocusRect(ARect);
              end;
-@@ -14399,14 +14298,9 @@ begin
+@@ -14399,14 +14300,9 @@ begin
      Top := -4000;
      Height := 20;
      Width := 30;
@@ -10023,7 +10106,7 @@ index 8f3c491..f8bf5b6 100644
      ParentFont := False;
  {$ifdef has_StyleElements}
      Panel.StyleElements := Document.StyleElements;
-@@ -15038,9 +14932,9 @@ end;
+@@ -15038,9 +14934,9 @@ end;
  //  end;
  //end;
  
@@ -10035,7 +10118,7 @@ index 8f3c491..f8bf5b6 100644
  end;
  
  {----------------ThtTabcontrol.Destroy}
-@@ -15053,15 +14947,15 @@ begin
+@@ -15053,15 +14949,15 @@ begin
    if Focused then
    begin
      ParentForm := GetParentForm(Self);
@@ -10054,7 +10137,7 @@ index 8f3c491..f8bf5b6 100644
  end;
  
  {----------------ThtLineRec.Create}
-@@ -15102,7 +14996,7 @@ begin
+@@ -15102,7 +14998,7 @@ begin
  
    if MargArray[BackgroundColor] <> clNone then
    begin
@@ -10063,7 +10146,7 @@ index 8f3c491..f8bf5b6 100644
      Canvas.Brush.Style := bsSolid;
      Canvas.FillRect(IRect);
    end;
-@@ -15446,6 +15340,27 @@ begin
+@@ -15446,6 +15342,27 @@ begin
    inherited Destroy;
  end;
  
@@ -10091,7 +10174,7 @@ index 8f3c491..f8bf5b6 100644
  //-- BG ---------------------------------------------------------- 06.10.2010 --
  function TFieldsetBlock.Draw1(Canvas: TCanvas; const ARect: TRect; IMgr: TIndentManager; X, XRef, YRef: Integer): Integer;
  var
-@@ -15458,10 +15373,9 @@ begin
+@@ -15458,10 +15375,9 @@ begin
      Rect.Right := Rect.Left + Legend.TextWidth + 4;
      Rect.Top := YDraw - Document.YOff;
      Rect.Bottom := Rect.Top + Legend.CellHeight;
@@ -10104,7 +10187,7 @@ index 8f3c491..f8bf5b6 100644
    end;
  end;
  
-@@ -16463,7 +16377,6 @@ begin
+@@ -16463,7 +16379,6 @@ begin
      HtmlViewer := THtmlViewer(FViewer);
      Bitmap := TBitmap.Create;
      try
@@ -10112,7 +10195,7 @@ index 8f3c491..f8bf5b6 100644
        Bitmap.PixelFormat := pf24Bit;
        Bitmap.Width := ClientWidth;
        Bitmap.Height := ClientHeight;
-@@ -16887,16 +16800,6 @@ end;
+@@ -16887,16 +16802,6 @@ end;
  {$endif}
  
  initialization

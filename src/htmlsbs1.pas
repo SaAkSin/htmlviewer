@@ -463,7 +463,7 @@ end;
 procedure TListBoxFormControlObj.DrawInline1(Canvas: TCanvas; X1, Y1: integer);
 var
   H2, I, Addon: integer;
-  ARect: TRect;
+  ARect, Line: TRect;
 begin
   inherited DrawInline1(Canvas,X1,Y1);
   if IsCopy then
@@ -487,9 +487,21 @@ begin
     SetTextAlign(Canvas.Handle, TA_Left + TA_Top);
     InflateRect(ARect, -Addon, -Addon);
     for I := FControl.TopIndex to Min(FControl.Items.Count - 1, FControl.TopIndex + LBSize - 1) do
-      ThtCanvas(Canvas).htTextRect(
-        ARect, ARect.Left, ARect.Top + (I - FControl.TopIndex) * H2,
-        Utf8Decode(FControl.Items[I]));
+    begin
+      Line := Rect(ARect.Left, ARect.Top + (I - FControl.TopIndex) * H2, ARect.Right, 0);
+      Line.Bottom := Min(ARect.Bottom, Line.Top + H2);
+      Canvas.Font.Color := Document.ThemedColorToRGB(FControl.Font.Color, htseFont);
+      if FControl.MultiSelect and FControl.Selected[I] or
+        not FControl.MultiSelect and (FControl.ItemIndex = I) then
+      begin
+        Canvas.Brush.Color := Document.ThemedColorToRGB(clHighlight, htseClient);
+        Canvas.Brush.Style := bsSolid;
+        Canvas.FillRect(Line);
+        Canvas.Brush.Style := bsClear;
+        Canvas.Font.Color := Document.ThemedColorToRGB(clHighlightText, htseFont);
+      end;
+      ThtCanvas(Canvas).htTextRect(ARect, Line.Left, Line.Top, Utf8Decode(FControl.Items[I]));
+    end;
   end;
 end;
 
@@ -1288,6 +1300,7 @@ procedure TEditFormControlObj.DrawInline1(Canvas: TCanvas; X1, Y1: Integer);
 var
   H2, Addon: Integer;
   ARect: TRect;
+  Shown: string;
 begin
   inherited DrawInline1(Canvas,X1,Y1);
   if IsCopy then
@@ -1298,8 +1311,11 @@ begin
       Addon := 2; {inline border, 3D Border removed}
     with FControl do
     begin
+      Shown := Text;
+      if PasswordChar <> #0 then
+        Shown := StringOfChar(PasswordChar, Length(htString(Text)));
       Canvas.Font := Font;
-      H2 := Abs(Font.Height);
+      H2 := Canvas.TextHeight('A');
       if BorderStyle <> bsNone then
         DrawFormControlRect(Canvas, X1, Y1, X1 + Width, Y1 + Height, False, Document.PrintMonoBlack, False, Color, Document.ThemedColorToRGB)
       else
@@ -1308,7 +1324,7 @@ begin
       SetBkMode(Canvas.Handle, Transparent);
       Canvas.Brush.Style := bsClear;
       ARect := Rect(X1 + Addon, Y1, X1 + Width - (Addon div 2), Y1 + Height);
-      ThtCanvas(Canvas).htTextRect(ARect, ARect.Left, Y1 + (Height - H2) div 2 - 1, htString(Text));
+      ThtCanvas(Canvas).htTextRect(ARect, ARect.Left, Y1 + (Height - H2) div 2 - 1, htString(Shown));
     end;
   end;
 end;

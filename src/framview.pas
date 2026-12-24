@@ -2682,6 +2682,8 @@ begin
   if not htFileExists(Name) then
     raise(EhtLoadError.Create('Can''t locate file: ' + htStringToString(Name) ));
 
+  { The names of the frames are compared with it, and they are complete. }
+  Name := ExpandFileName(Name);
   LoadFromFileInternal(Name, Dest);
 end;
 

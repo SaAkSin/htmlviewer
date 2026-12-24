@@ -424,7 +424,9 @@ begin
   Frames.Parent := Form;
   Frames.SetBounds(0, 0, 800, 600);
   Frames.HistoryMaxCount := 10;
-  Frames.LoadFromFile(Folder + 'frames.html');
+  { A name that is not complete works as well. }
+  Frames.LoadFromFile(ExtractRelativePath(IncludeTrailingPathDelimiter(GetCurrentDir),
+    ExpandFileName(Folder + 'frames.html')));
   Settle;
   CheckText(UTF8Encode(Frames.DocumentTitle), '프레임', 'title of the frames');
   Main := Frames.ViewerFromTarget('main');

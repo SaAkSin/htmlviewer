@@ -224,7 +224,7 @@ const
 {$endif Linux}
 {$ifdef Darwin}
   FontSerif   = ThtString('Times');
-  FontMono    = ThtString('Courier');
+  FontMono    = ThtString('Menlo');
   FontSans    = ThtString('Helvetica');
   FontHelvet  = ThtString('Helvetica');
   FontCursive = ThtString('Apple Chancery');
@@ -775,7 +775,8 @@ var
 {$endif LCL}
 begin
 {$ifdef LCL}
-  inherited TextRect(Rect, X, Y, Utf8Encode(Text));
+  { TextRect of the VCL does not know SetTextAlign. }
+  LCLIntf.ExtTextOutW(Handle, X, Y, ETO_CLIPPED, @Rect, PWideChar(Text), Length(Text), nil);
 {$else}
   Changing;
   RequiredState([csHandleValid, csFontValid, csBrushValid]);

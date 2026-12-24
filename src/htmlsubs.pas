@@ -7376,6 +7376,8 @@ begin
   PanelList := TPanelObjList.Create(False);
   DrawList := TDrawList.Create;
   FDocument := Self;
+  { The copies of the fonts below read it. }
+  FPixelsPerInch := T.PixelsPerInch;
   inherited CreateCopy(nil, T);
   ScaleX := 1.0;
   ScaleY := 1.0;
