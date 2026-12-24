@@ -1,0 +1,14 @@
+{
+  "name": "saaksin/htmlviewer",
+  "license": "MIT",
+  "compiler": "3.2.4",
+  "units": [
+    "src"
+  ],
+  "packages": [
+    "packages/HtmlViewer.dpk"
+  ],
+  "dependencies": {
+    "saaksin/lcl-compat": "1.0.0"
+  }
+}

@@ -1,0 +1,38 @@
+package HtmlViewer;
+
+{$DESCRIPTION 'HtmlViewer: shows and prints HTML pages'}
+
+requires
+  rtl,
+  vcl,
+  designide,
+  LclCompat;
+
+contains
+  HtmlViewReg in '../design/htmlviewreg.pas',
+  BuffConv in '../src/buffconv.pas',
+  FramBrwz in '../src/frambrwz.pas',
+  FramView in '../src/framview.pas',
+  HSLUtils in '../src/hslutils.pas',
+  HtmlBuffer in '../src/htmlbuffer.pas',
+  HtmlCaches in '../src/htmlcaches.pas',
+  HtmlFonts in '../src/htmlfonts.pas',
+  HtmlGif1 in '../src/htmlgif1.pas',
+  HTMLGif2 in '../src/htmlgif2.pas',
+  HtmlGlobals in '../src/htmlglobals.pas',
+  HtmlImages in '../src/htmlimages.pas',
+  HtmlPrinter in '../src/htmlprinter.pas',
+  Htmlsbs1 in '../src/htmlsbs1.pas',
+  HtmlStrings in '../src/htmlstrings.pas',
+  HTMLSubs in '../src/htmlsubs.pas',
+  HtmlSymb in '../src/htmlsymb.pas',
+  HTMLUn2 in '../src/htmlun2.pas',
+  HtmlView in '../src/htmlview.pas',
+  ReadHTML in '../src/readhtml.pas',
+  StylePars in '../src/stylepars.pas',
+  StyleTypes in '../src/styletypes.pas',
+  StyleUn in '../src/styleun.pas',
+  UrlConn in '../src/urlconn.pas',
+  URLSubs in '../src/urlsubs.pas';
+
+end.

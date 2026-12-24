@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>한글 제목</title>
+<style>body{font-family:sans-serif;font-size:14px;margin:12px}
+h1{color:#234;border-bottom:2px solid #888}
+.box{border:3px dashed red;padding:8px;margin:8px 0;background:#ffeecc}
+.r{float:right;width:150px;background:#def;border:1px solid blue;margin:4px;padding:4px}
+.mix{border-style:ridge;border-width:6px;border-color:#88c;padding:5px}
+.dot{border:4px dotted green;padding:4px}
+table.t{border-collapse:collapse} table.t td{border:1px solid #333;padding:3px}
+a:hover{color:red} .bg{background-image:url(tile.gif);padding:10px}
+.abs{position:absolute;left:600px;top:20px;background:yellow;border:1px solid black;padding:3px}
+</style></head><body>
+<h1>안녕하세요 HtmlViewer</h1><div class="abs">절대 위치</div>
+<div class="r">오른쪽에 뜨는 상자입니다. 글이 왼쪽으로 돌아 흐릅니다.</div>
+<p>본문에는 <b>굵은 글자</b>, <i>기울임</i>, <u>밑줄</u>, <a href="b.html">링크</a>, <code>code()</code>, H<sub>2</sub>O, x<sup>2</sup> 가 있습니다. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. &euro; &#150; &copy;</p>
+<div class="box">점선 상자 dashed</div><div class="mix">ridge 상자</div><p class="dot">dotted</p>
+<ul><li>하나<li>둘<ul><li>안쪽<li>안쪽 2</ul></ul><ol type="A"><li>one<li>two</ol>
+<table class="t"><tr><td>1<td>2<td rowspan=2>span</tr><tr><td colspan=2 align=center>colspan</tr></table>
+<table border=2 bgcolor="#eeeeee" width="60%"><caption>표 제목</caption><tr><th>이름<th>값<tr><td>사과<td align=right>1,000<tr><td>배<td align=right>2,500</table>
+<p><img src="ball.png" alt="ball"> <img src="blue.jpg" width=40 height=25> <img src="none.png" alt="없는 그림"></p><div class="bg">무늬 배경 위의 글</div><hr>
+<form action="go" method="post">이름 <input name="n" value="홍길동" size=12> <input type=password name=p value=abc> <input type=checkbox name=c checked>동의 <input type=radio name=r value=1 checked>A <input type=radio name=r value=2>B
+<select name=s><option>빨강<option selected>파랑</select><br><select name=m size=3 multiple><option>x<option selected>y<option>z</select> <textarea name=t rows=3 cols=20>여러 줄
+둘째</textarea><br><input type=submit value="보내기"> <input type=reset> <button>버튼</button>
+<fieldset><legend>모음</legend>필드셋 안</fieldset></form><pre>pre  text
+   keeps spaces</pre></body></html>
