@@ -89,6 +89,7 @@ LCL이나 윈도우 대신 아띠 스튜디오의 VCL을 씁니다.
 - 검은 테두리가 글자색으로 바뀌던 것과, 시스템 색을 쓴 표의 테두리가 사라지던 것
 - `<fieldset>`의 테두리가 보이지 않던 것
 - 두 번 눌러 고른 낱말이 바로 풀리지 않게 했습니다.
+- `is`와 `and`를 함께 쓴 조건에 괄호를 넣었습니다. Free Pascal 3.3.1은 괄호가 없으면 컴파일하지 않습니다.
 - `ISO-8859-1`이라고 적힌 문서는 브라우저처럼 `windows-1252`로 읽습니다.
 
 `<button>`은 원본처럼 글로만 보입니다. 단추가 필요하면 `<input type="button">`을 씁니다.
@@ -107,7 +108,7 @@ tests/run.sh
 
 ## 시험
 
-Free Pascal 3.2.4, 아띠 스튜디오의 소스, [lcl-compat](https://github.com/SaAkSin/lcl-compat)이 필요합니다. 옆 폴더에 없으면 `ARTI_STUDIO`와 `LCL_COMPAT`에 위치를 적습니다. 문서를 열어 스크롤, 링크, 찾기, 폼, 인쇄, 프레임을 써 봅니다. 화면 없이 리눅스에서도 됩니다.
+Free Pascal 3.2.4나 3.3.1, 아띠 스튜디오의 소스, [lcl-compat](https://github.com/SaAkSin/lcl-compat)이 필요합니다. 옆 폴더에 없으면 `ARTI_STUDIO`와 `LCL_COMPAT`에 위치를 적습니다. 문서를 열어 스크롤, 링크, 찾기, 폼, 인쇄, 프레임을 써 봅니다. 화면 없이 리눅스에서도 됩니다.
 
 ```sh
 tests/run.sh

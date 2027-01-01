@@ -9641,7 +9641,7 @@ index 0000000..8c49086
 +
 +end.
 diff --git a/src/htmlsubs.pas b/src/htmlsubs.pas
-index 8f3c491..95b0c87 100644
+index 8f3c491..b6851fd 100644
 --- a/src/htmlsubs.pas
 +++ b/src/htmlsubs.pas
 @@ -69,21 +69,10 @@ uses
@@ -9818,6 +9818,33 @@ index 8f3c491..95b0c87 100644
    inherited Destroy;
  end;
  
+@@ -4515,7 +4477,7 @@ begin
+   while I < Count do
+   begin
+     TB := Items[I];
+-    if TB is TSection and (Length(Trim(TSection(TB).BuffS)) = 0) then
++    if (TB is TSection) and (Length(Trim(TSection(TB).BuffS)) = 0) then
+     else if not (TB is TBlock) or (TBlock(TB).Positioning <> PosAbsolute) then
+         break;
+ 
+@@ -4539,7 +4501,7 @@ begin
+   while J >= I do
+   begin
+     TB := Items[J];
+-    if TB is TSection and (Length(Trim(TSection(TB).BuffS)) = 0) then
++    if (TB is TSection) and (Length(Trim(TSection(TB).BuffS)) = 0) then
+     else if not (TB is TBlock) or (TBlock(TB).Positioning <> PosAbsolute) then
+       break;
+ 
+@@ -5977,7 +5939,7 @@ function TBlock.Draw1(Canvas: TCanvas; const ARect: TRect; IMgr: TIndentManager;
+           if Result < Document.PageBottom then
+             Document.PageBottom := Result;
+       end
+-      else if Self is TTableBlock and not TTableBlock(Self).Table.HeadOrFoot then {ordinary tables}
++      else if (Self is TTableBlock) and not TTableBlock(Self).Table.HeadOrFoot then {ordinary tables}
+       {if we're printing and
+        we're 2/3 down page and table won't fit on this page and table will fit on
+        next page, then don't do table now}
 @@ -6166,9 +6128,7 @@ begin
  
              BgImage.Image.TileImage( PRec,
@@ -11610,7 +11637,7 @@ index 95a4372..7b36f00 100644
  
  
 diff --git a/src/htmlview.pas b/src/htmlview.pas
-index 2fd870e..0092645 100644
+index 2fd870e..efb91b8 100644
 --- a/src/htmlview.pas
 +++ b/src/htmlview.pas
 @@ -34,17 +34,10 @@ unit HtmlView;
@@ -13769,6 +13796,15 @@ index 2fd870e..0092645 100644
  begin
    FOnFormSubmit(Self, FAction, FFormTarget, FEncType, FMethod, FStringList);
  end; {user disposes of the ThtStringList}
+@@ -4870,7 +4281,7 @@ begin
+       Invalidate;
+     end;
+   end
+-  else if Sender is TFontObj and not NoJump then
++  else if (Sender is TFontObj) and not NoJump then
+   begin
+     Y := TFontObj(Sender).DrawYY;
+     Pos := VScrollBarPosition;
 @@ -4950,14 +4361,6 @@ begin
    Invalidate;
  end;
